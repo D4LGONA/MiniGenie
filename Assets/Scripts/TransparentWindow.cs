@@ -105,7 +105,7 @@ public class TransparentWindow : MonoBehaviour
         Vector2 worldPos = cam.ScreenToWorldPoint(screenPos);
 
         // 그 위치에 캐릭터(Collider2D)가 있을 때만 클릭을 받는다
-        bool overCharacter = Physics2D.OverlapPoint(worldPos) != null;
+        bool overCharacter = Physics2D.OverlapPoint(worldPos) != null || CharacterDrag.IsAnyDragging;
         if (overCharacter == clickThrough) SetClickThrough(!overCharacter);
     }
 

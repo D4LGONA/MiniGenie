@@ -1,0 +1,42 @@
+{
+  "Arms/arm_L": {
+    "pivot_normalized": [
+      0.4062,
+      0.3047
+    ],
+    "local_position": [
+      -0.1875,
+      -0.3906
+    ]
+  },
+  "Arms/arm_R": {
+    "pivot_normalized": [
+      0.5938,
+      0.3047
+    ],
+    "local_position": [
+      0.1875,
+      -0.3906
+    ]
+  },
+  "Legs/leg_L": {
+    "pivot_normalized": [
+      0.4473,
+      0.125
+    ],
+    "local_position": [
+      -0.1055,
+      -0.75
+    ]
+  },
+  "Legs/leg_R": {
+    "pivot_normalized": [
+      0.5527,
+      0.125
+    ],
+    "local_position": [
+      0.1055,
+      -0.75
+    ]
+  }
+}

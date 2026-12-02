@@ -1,33 +1,33 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Ä³¸¯ÅÍ¿¡ Áß·ÂÀ» ÁÖ°í, ¸¶¿ì½º·Î Àâ¾Æ¼­ ¿Å±â°Å³ª ´øÁú ¼ö ÀÖ°Ô ÇÑ´Ù.
-/// - ¹Ù´Ú = È­¸é ¸Ç ¾Æ·¡ (ÀÛ¾÷ Ç¥½ÃÁÙ ¹Ù·Î À§)
-/// - Àâ°í ²ø¸é µû¶ó¿À°í, ³õÀ¸¸é ¶³¾îÁø´Ù
-/// - È× ´øÁö¸é ±× ¼Óµµ·Î ³¯¾Æ°¡°í, ¹Ù´Ú¡¤º®¿¡ ´êÀ¸¸é »ìÂ¦ Æ¨±ä´Ù
-/// Character ¿ÀºêÁ§Æ®¿¡ ºÙÀÎ´Ù. (Box Collider 2D ÇÊ¿ä)
+/// ìºë¦­í„°ì— ì¤‘ë ¥ì„ ì£¼ê³ , ë§ˆìš°ìŠ¤ë¡œ ì¡ì•„ì„œ ì˜®ê¸°ê±°ë‚˜ ë˜ì§ˆ ìˆ˜ ìˆê²Œ í•œë‹¤.
+/// - ë°”ë‹¥ = í™”ë©´ ë§¨ ì•„ë˜ (ì‘ì—… í‘œì‹œì¤„ ë°”ë¡œ ìœ„)
+/// - ì¡ê³  ëŒë©´ ë”°ë¼ì˜¤ê³ , ë†“ìœ¼ë©´ ë–¨ì–´ì§„ë‹¤
+/// - íœ™ ë˜ì§€ë©´ ê·¸ ì†ë„ë¡œ ë‚ ì•„ê°€ê³ , ë°”ë‹¥Â·ë²½ì— ë‹¿ìœ¼ë©´ ì‚´ì§ íŠ•ê¸´ë‹¤
+/// Character ì˜¤ë¸Œì íŠ¸ì— ë¶™ì¸ë‹¤. (Box Collider 2D í•„ìš”)
 /// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class CharacterDrag : MonoBehaviour
 {
-    /// <summary>Áö±İ ´©±º°¡ ÀâÇô ÀÖ´ÂÁö. Àâ°í ÀÖ´Â µ¿¾È¿£ TransparentWindow°¡ Å¬¸¯ Åë°ú¸¦ ²ö´Ù.</summary>
+    /// <summary>ì§€ê¸ˆ ëˆ„êµ°ê°€ ì¡í˜€ ìˆëŠ”ì§€. ì¡ê³  ìˆëŠ” ë™ì•ˆì—” TransparentWindowê°€ í´ë¦­ í†µê³¼ë¥¼ ëˆë‹¤.</summary>
     public static bool IsAnyDragging { get; private set; }
 
-    [Header("Áß·Â")]
-    [SerializeField] float gravity = 30f;          // ÃÊ´ç ¼Óµµ º¯È­ (À¯´Ö/ÃÊ©÷)
-    [SerializeField] float maxFallSpeed = 40f;     // ÃÖ´ë ³«ÇÏ ¼Óµµ
+    [Header("ì¤‘ë ¥")]
+    [SerializeField] float gravity = 30f;          // ì´ˆë‹¹ ì†ë„ ë³€í™” (ìœ ë‹›/ì´ˆÂ²)
+    [SerializeField] float maxFallSpeed = 40f;     // ìµœëŒ€ ë‚™í•˜ ì†ë„
 
-    [Header("´øÁö±â")]
-    [SerializeField] float throwPower = 1f;        // ³õÀ» ¶§ ¸¶¿ì½º ¼Óµµ¸¦ ¾ó¸¶³ª ÀÌ¾î¹ŞÀ»Áö
-    [SerializeField] float maxThrowSpeed = 25f;    // ³Ê¹« ¼¼°Ô ³¯¾Æ°¡Áö ¾Ê°Ô
-    [SerializeField] float bounce = 0.3f;          // ¹Ù´Ú¡¤º®¿¡ ºÎµúÇûÀ» ¶§ Æ¨±â´Â Á¤µµ (0~1)
-    [SerializeField] float groundFriction = 20f;   // ¹Ù´Ú¿¡¼­ ¹Ì²ô·¯Áö´Ù ¸ØÃß´Â Èû
+    [Header("ë˜ì§€ê¸°")]
+    [SerializeField] float throwPower = 1f;        // ë†“ì„ ë•Œ ë§ˆìš°ìŠ¤ ì†ë„ë¥¼ ì–¼ë§ˆë‚˜ ì´ì–´ë°›ì„ì§€
+    [SerializeField] float maxThrowSpeed = 25f;    // ë„ˆë¬´ ì„¸ê²Œ ë‚ ì•„ê°€ì§€ ì•Šê²Œ
+    [SerializeField] float bounce = 0.3f;          // ë°”ë‹¥Â·ë²½ì— ë¶€ë”ªí˜”ì„ ë•Œ íŠ•ê¸°ëŠ” ì •ë„ (0~1)
+    [SerializeField] float groundFriction = 20f;   // ë°”ë‹¥ì—ì„œ ë¯¸ë„ëŸ¬ì§€ë‹¤ ë©ˆì¶”ëŠ” í˜
 
     Camera cam;
     Collider2D col;
     Vector2 velocity;
-    Vector3 grabOffset;   // ÀâÀº ÁöÁ¡°ú Ä³¸¯ÅÍ Áß½ÉÀÇ Â÷ÀÌ (ÀâÀ» ¶§ Åö Æ¢Áö ¾Ê°Ô)
+    Vector3 grabOffset;   // ì¡ì€ ì§€ì ê³¼ ìºë¦­í„° ì¤‘ì‹¬ì˜ ì°¨ì´ (ì¡ì„ ë•Œ íˆ­ íŠ€ì§€ ì•Šê²Œ)
     bool dragging;
 
     void Awake()
@@ -50,7 +50,7 @@ public class CharacterDrag : MonoBehaviour
         Vector3 mouseWorld = cam.ScreenToWorldPoint(mouse.position.ReadValue());
         mouseWorld.z = 0f;
 
-        // Ä³¸¯ÅÍ À§¿¡¼­ Å¬¸¯ÇÏ¸é Àâ±â
+        // ìºë¦­í„° ìœ„ì—ì„œ í´ë¦­í•˜ë©´ ì¡ê¸°
         if (!dragging && mouse.leftButton.wasPressedThisFrame && col.OverlapPoint(mouseWorld))
             StartDrag(mouseWorld);
 
@@ -65,7 +65,7 @@ public class CharacterDrag : MonoBehaviour
         }
     }
 
-    // ---------- Àâ±â ----------
+    // ---------- ì¡ê¸° ----------
 
     void StartDrag(Vector3 mouseWorld)
     {
@@ -79,7 +79,7 @@ public class CharacterDrag : MonoBehaviour
     {
         Vector3 target = mouseWorld + grabOffset;
 
-        // ÀÌ¹ø ÇÁ·¹ÀÓ¿¡ ¿òÁ÷ÀÎ °Å¸® ¡À ½Ã°£ = ¼Óµµ (³õÀ» ¶§ ´øÁö´Â ÈûÀ¸·Î ¾¸)
+        // ì´ë²ˆ í”„ë ˆì„ì— ì›€ì§ì¸ ê±°ë¦¬ Ã· ì‹œê°„ = ì†ë„ (ë†“ì„ ë•Œ ë˜ì§€ëŠ” í˜ìœ¼ë¡œ ì”€)
         if (Time.deltaTime > 0f)
             velocity = (target - transform.position) / Time.deltaTime;
 
@@ -93,16 +93,16 @@ public class CharacterDrag : MonoBehaviour
         velocity = Vector2.ClampMagnitude(velocity * throwPower, maxThrowSpeed);
     }
 
-    // ---------- ¶³¾îÁö±â ----------
+    // ---------- ë–¨ì–´ì§€ê¸° ----------
 
     void Fall()
     {
-        // Áß·Â: ¾Æ·¡ÂÊ ¼Óµµ°¡ Á¡Á¡ »¡¶óÁø´Ù
+        // ì¤‘ë ¥: ì•„ë˜ìª½ ì†ë„ê°€ ì ì  ë¹¨ë¼ì§„ë‹¤
         velocity.y = Mathf.Max(velocity.y - gravity * Time.deltaTime, -maxFallSpeed);
 
         Vector3 pos = transform.position + (Vector3)(velocity * Time.deltaTime);
 
-        // ¹Ù´Ú¿¡ ´êÀ¸¸é ¸ØÃß°Å³ª »ìÂ¦ Æ¨±ä´Ù
+        // ë°”ë‹¥ì— ë‹¿ìœ¼ë©´ ë©ˆì¶”ê±°ë‚˜ ì‚´ì§ íŠ•ê¸´ë‹¤
         float ground = GroundY();
         if (pos.y <= ground)
         {
@@ -114,7 +114,7 @@ public class CharacterDrag : MonoBehaviour
         transform.position = KeepInsideScreen(pos);
     }
 
-    /// <summary>Ä³¸¯ÅÍ ¹ß(Äİ¶óÀÌ´õ ¾Æ·¡ÂÊ)ÀÌ È­¸é ¹Ù´Ú¿¡ ´êÀ» ¶§ÀÇ y À§Ä¡</summary>
+    /// <summary>ìºë¦­í„° ë°œ(ì½œë¼ì´ë” ì•„ë˜ìª½)ì´ í™”ë©´ ë°”ë‹¥ì— ë‹¿ì„ ë•Œì˜ y ìœ„ì¹˜</summary>
     float GroundY()
     {
         float screenBottom = cam.transform.position.y - cam.orthographicSize;
@@ -122,14 +122,14 @@ public class CharacterDrag : MonoBehaviour
         return screenBottom + feetOffset;
     }
 
-    /// <summary>Ä³¸¯ÅÍ°¡ È­¸é ¹ÛÀ¸·Î ³ª°¡Áö ¾Ê°Ô ¸·´Â´Ù. º®¿¡ ºÎµúÈ÷¸é ¹İ´ë·Î Æ¨±ä´Ù.</summary>
+    /// <summary>ìºë¦­í„°ê°€ í™”ë©´ ë°–ìœ¼ë¡œ ë‚˜ê°€ì§€ ì•Šê²Œ ë§‰ëŠ”ë‹¤. ë²½ì— ë¶€ë”ªíˆë©´ ë°˜ëŒ€ë¡œ íŠ•ê¸´ë‹¤.</summary>
     Vector3 KeepInsideScreen(Vector3 pos)
     {
         float halfWidth = cam.orthographicSize * cam.aspect;
         float camX = cam.transform.position.x;
         float camTop = cam.transform.position.y + cam.orthographicSize;
 
-        // Ä³¸¯ÅÍ Áß½É°ú Äİ¶óÀÌ´õ »çÀÌÀÇ °Å¸®
+        // ìºë¦­í„° ì¤‘ì‹¬ê³¼ ì½œë¼ì´ë” ì‚¬ì´ì˜ ê±°ë¦¬
         float left = transform.position.x - col.bounds.min.x;
         float right = col.bounds.max.x - transform.position.x;
         float top = col.bounds.max.y - transform.position.y;

@@ -1,27 +1,27 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
 /// <summary>
-/// °ÔÀÓ Ã¢À» ¹ÙÅÁÈ­¸é À§ÀÇ Åõ¸íÇÑ ¸·Ã³·³ ¸¸µç´Ù.
-/// - Ã¢ Å×µÎ¸® ¾øÀ½, ¹è°æ Åõ¸í
-/// - Ç×»ó ´Ù¸¥ Ã¢º¸´Ù À§¿¡ °íÁ¤
-/// - ÀÛ¾÷ Ç¥½ÃÁÙÀ» »« È­¸é ÀüÃ¼ Å©±â
-/// - Ä³¸¯ÅÍ À§¿¡¼­¸¸ Å¬¸¯À» ¹Ş°í, ³ª¸ÓÁö ¿µ¿ªÀº Å¬¸¯ÀÌ µÚ·Î Åë°ú
-/// ¡Ø Windows ±â´ÉÀ» ¾²±â ¶§¹®¿¡ ¿¡µğÅÍ¿¡¼­´Â µ¿ÀÛÇÏÁö ¾Ê°í, ºôµåÇÑ ½ÇÇà ÆÄÀÏ¿¡¼­¸¸ È®ÀÎÇÒ ¼ö ÀÖ´Ù.
+/// ê²Œì„ ì°½ì„ ë°”íƒ•í™”ë©´ ìœ„ì˜ íˆ¬ëª…í•œ ë§‰ì²˜ëŸ¼ ë§Œë“ ë‹¤.
+/// - ì°½ í…Œë‘ë¦¬ ì—†ìŒ, ë°°ê²½ íˆ¬ëª…
+/// - í•­ìƒ ë‹¤ë¥¸ ì°½ë³´ë‹¤ ìœ„ì— ê³ ì •
+/// - ì‘ì—… í‘œì‹œì¤„ì„ ëº€ í™”ë©´ ì „ì²´ í¬ê¸°
+/// - ìºë¦­í„° ìœ„ì—ì„œë§Œ í´ë¦­ì„ ë°›ê³ , ë‚˜ë¨¸ì§€ ì˜ì—­ì€ í´ë¦­ì´ ë’¤ë¡œ í†µê³¼
+/// â€» Windows ê¸°ëŠ¥ì„ ì“°ê¸° ë•Œë¬¸ì— ì—ë””í„°ì—ì„œëŠ” ë™ì‘í•˜ì§€ ì•Šê³ , ë¹Œë“œí•œ ì‹¤í–‰ íŒŒì¼ì—ì„œë§Œ í™•ì¸í•  ìˆ˜ ìˆë‹¤.
 /// </summary>
 
 public class TransparentWindow : MonoBehaviour
 {
-    [Tooltip("¹è°æÀ» Åõ¸íÇÏ°Ô ±×¸± Ä«¸Ş¶ó")]
+    [Tooltip("ë°°ê²½ì„ íˆ¬ëª…í•˜ê²Œ ê·¸ë¦´ ì¹´ë©”ë¼")]
     [SerializeField] Camera cam;
 
-    [Tooltip("È­¸é¿¡¼­ 1À¯´ÖÀÌ ¸î ÇÈ¼¿·Î º¸ÀÏÁö (Ä³¸¯ÅÍ´Â 2À¯´Ö Å©±â)")]
+    [Tooltip("í™”ë©´ì—ì„œ 1ìœ ë‹›ì´ ëª‡ í”½ì…€ë¡œ ë³´ì¼ì§€ (ìºë¦­í„°ëŠ” 2ìœ ë‹› í¬ê¸°)")]
     [SerializeField] float pixelsPerUnitOnScreen = 75f;
 
 #if !UNITY_EDITOR && UNITY_STANDALONE_WIN
-    // ---------- Windows ±â´É ºô·Á ¿À±â ----------
+    // ---------- Windows ê¸°ëŠ¥ ë¹Œë ¤ ì˜¤ê¸° ----------
     [DllImport("user32.dll")] static extern IntPtr GetActiveWindow();
     [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr hWnd, int nIndex, uint dwNewLong);
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint flags);
@@ -34,32 +34,32 @@ public class TransparentWindow : MonoBehaviour
     struct RECT { public int left, top, right, bottom; }
     struct POINT { public int x, y; }
 
-    // Windows°¡ Á¤ÇØ µĞ ¼³Á¤ ¹øÈ£
+    // Windowsê°€ ì •í•´ ë‘” ì„¤ì • ë²ˆí˜¸
     const int GWL_STYLE = -16;
     const int GWL_EXSTYLE = -20;
-    const uint WS_POPUP = 0x80000000;          // Å×µÎ¸®¡¤Á¦¸ñ Ç¥½ÃÁÙ ¾ø´Â Ã¢
-    const uint WS_VISIBLE = 0x10000000;        // È­¸é¿¡ º¸ÀÌ´Â Ã¢
-    const uint WS_EX_LAYERED = 0x00080000;     // Åõ¸í Ã³¸®°¡ °¡´ÉÇÑ Ã¢
-    const uint WS_EX_TRANSPARENT = 0x00000020; // Å¬¸¯ÀÌ µÚ·Î Åë°úÇÏ´Â Ã¢
-    const uint SPI_GETWORKAREA = 0x0030;       // ÀÛ¾÷ Ç¥½ÃÁÙÀ» »« È­¸é ¿µ¿ª
+    const uint WS_POPUP = 0x80000000;          // í…Œë‘ë¦¬Â·ì œëª© í‘œì‹œì¤„ ì—†ëŠ” ì°½
+    const uint WS_VISIBLE = 0x10000000;        // í™”ë©´ì— ë³´ì´ëŠ” ì°½
+    const uint WS_EX_LAYERED = 0x00080000;     // íˆ¬ëª… ì²˜ë¦¬ê°€ ê°€ëŠ¥í•œ ì°½
+    const uint WS_EX_TRANSPARENT = 0x00000020; // í´ë¦­ì´ ë’¤ë¡œ í†µê³¼í•˜ëŠ” ì°½
+    const uint SPI_GETWORKAREA = 0x0030;       // ì‘ì—… í‘œì‹œì¤„ì„ ëº€ í™”ë©´ ì˜ì—­
     const uint SWP_SHOWWINDOW = 0x0040;
-    static readonly IntPtr HWND_TOPMOST = new IntPtr(-1); // Ç×»ó ¸Ç À§
+    static readonly IntPtr HWND_TOPMOST = new IntPtr(-1); // í•­ìƒ ë§¨ ìœ„
 
-    IntPtr hWnd;        // ¿ì¸® °ÔÀÓ Ã¢
-    bool clickThrough;  // Áö±İ Å¬¸¯ÀÌ Åë°úµÇ´Â ÁßÀÎÁö
+    IntPtr hWnd;        // ìš°ë¦¬ ê²Œì„ ì°½
+    bool clickThrough;  // ì§€ê¸ˆ í´ë¦­ì´ í†µê³¼ë˜ëŠ” ì¤‘ì¸ì§€
 #endif
 
     void Awake()
     {
-        Application.runInBackground = true;  // ´Ù¸¥ Ã¢À» ¾²´Â µ¿¾È¿¡µµ °è¼Ó ¿òÁ÷ÀÌ°Ô
-        Application.targetFrameRate = 30;    // ¶ç¿ö µÎ´Â °ÔÀÓÀÌ¶ó 30fps¸é ÃæºĞ
+        Application.runInBackground = true;  // ë‹¤ë¥¸ ì°½ì„ ì“°ëŠ” ë™ì•ˆì—ë„ ê³„ì† ì›€ì§ì´ê²Œ
+        Application.targetFrameRate = 30;    // ë„ì›Œ ë‘ëŠ” ê²Œì„ì´ë¼ 30fpsë©´ ì¶©ë¶„
 
         if (cam == null) cam = Camera.main;
-        cam.backgroundColor = new Color(0f, 0f, 0f, 0f); // ¾ËÆÄ 0 = Åõ¸í
+        cam.backgroundColor = new Color(0f, 0f, 0f, 0f); // ì•ŒíŒŒ 0 = íˆ¬ëª…
         FitCamera();
     }
 
-    // È­¸é Å©±â°¡ ´Ş¶óµµ Ä³¸¯ÅÍ°¡ Ç×»ó °°Àº ÇÈ¼¿ Å©±â·Î º¸ÀÌ°Ô Ä«¸Ş¶ó¸¦ ¸ÂÃá´Ù.
+    // í™”ë©´ í¬ê¸°ê°€ ë‹¬ë¼ë„ ìºë¦­í„°ê°€ í•­ìƒ ê°™ì€ í”½ì…€ í¬ê¸°ë¡œ ë³´ì´ê²Œ ì¹´ë©”ë¼ë¥¼ ë§ì¶˜ë‹¤.
     void FitCamera()
     {
         cam.orthographicSize = Screen.height / (2f * pixelsPerUnitOnScreen);
@@ -68,43 +68,43 @@ public class TransparentWindow : MonoBehaviour
 #if !UNITY_EDITOR && UNITY_STANDALONE_WIN
     IEnumerator Start()
     {
-        // 1. ¿ì¸® °ÔÀÓ Ã¢À» Ã£´Â´Ù
+        // 1. ìš°ë¦¬ ê²Œì„ ì°½ì„ ì°¾ëŠ”ë‹¤
         hWnd = GetActiveWindow();
 
-        // 2. ÀÛ¾÷ Ç¥½ÃÁÙÀ» »« È­¸é ¿µ¿ªÀ» ±¸ÇÑ´Ù
+        // 2. ì‘ì—… í‘œì‹œì¤„ì„ ëº€ í™”ë©´ ì˜ì—­ì„ êµ¬í•œë‹¤
         var work = new RECT();
         SystemParametersInfo(SPI_GETWORKAREA, 0, ref work, 0);
         int width = work.right - work.left;
         int height = work.bottom - work.top;
 
-        // 3. °ÔÀÓ ÇØ»óµµ¸¦ ±× Å©±â·Î ¹Ù²Ù°í, Àû¿ëµÉ ¶§±îÁö ÇÑ ÇÁ·¹ÀÓ ±â´Ù¸°´Ù
+        // 3. ê²Œì„ í•´ìƒë„ë¥¼ ê·¸ í¬ê¸°ë¡œ ë°”ê¾¸ê³ , ì ìš©ë  ë•Œê¹Œì§€ í•œ í”„ë ˆì„ ê¸°ë‹¤ë¦°ë‹¤
         Screen.SetResolution(width, height, FullScreenMode.Windowed);
         yield return null;
         FitCamera();
 
-        // 4. Å×µÎ¸®¸¦ ¾ø¾Ö°í, Ã¢ ÀüÃ¼¸¦ Åõ¸íÇÏ°Ô ±×¸± ¼ö ÀÖ°Ô ÇÑ´Ù
+        // 4. í…Œë‘ë¦¬ë¥¼ ì—†ì• ê³ , ì°½ ì „ì²´ë¥¼ íˆ¬ëª…í•˜ê²Œ ê·¸ë¦´ ìˆ˜ ìˆê²Œ í•œë‹¤
         SetWindowLong(hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
         var margins = new MARGINS { left = -1 };
         DwmExtendFrameIntoClientArea(hWnd, ref margins);
 
-        // 5. Ã³À½¿£ Å¬¸¯ÀÌ µÚ·Î Åë°úÇÏ°Ô
+        // 5. ì²˜ìŒì—” í´ë¦­ì´ ë’¤ë¡œ í†µê³¼í•˜ê²Œ
         SetClickThrough(true);
 
-        // 6. Ç×»ó ¸Ç À§¿¡ °íÁ¤ÇÏ°í, ÀÛ¾÷ ¿µ¿ª ÀüÃ¼¿¡ ¸ÂÃá´Ù
+        // 6. í•­ìƒ ë§¨ ìœ„ì— ê³ ì •í•˜ê³ , ì‘ì—… ì˜ì—­ ì „ì²´ì— ë§ì¶˜ë‹¤
         SetWindowPos(hWnd, HWND_TOPMOST, work.left, work.top, width, height, SWP_SHOWWINDOW);
     }
 
     void Update()
     {
-        // Å¬¸¯ÀÌ Åë°úÇÏ´Â µ¿¾È¿£ À¯´ÏÆ¼°¡ ¸¶¿ì½º À§Ä¡¸¦ ¸ø ¹Ş±â ¶§¹®¿¡ Windows¿¡¼­ Á÷Á¢ ÀĞ´Â´Ù
+        // í´ë¦­ì´ í†µê³¼í•˜ëŠ” ë™ì•ˆì—” ìœ ë‹ˆí‹°ê°€ ë§ˆìš°ìŠ¤ ìœ„ì¹˜ë¥¼ ëª» ë°›ê¸° ë•Œë¬¸ì— Windowsì—ì„œ ì§ì ‘ ì½ëŠ”ë‹¤
         GetCursorPos(out POINT p);
         ScreenToClient(hWnd, ref p);
 
-        // Windows´Â y¸¦ À§¿¡¼­ ¾Æ·¡·Î, À¯´ÏÆ¼´Â ¾Æ·¡¿¡¼­ À§·Î ¼¾´Ù
+        // WindowsëŠ” yë¥¼ ìœ„ì—ì„œ ì•„ë˜ë¡œ, ìœ ë‹ˆí‹°ëŠ” ì•„ë˜ì—ì„œ ìœ„ë¡œ ì„¼ë‹¤
         Vector3 screenPos = new Vector3(p.x, Screen.height - p.y, 0f);
         Vector2 worldPos = cam.ScreenToWorldPoint(screenPos);
 
-        // ±× À§Ä¡¿¡ Ä³¸¯ÅÍ(Collider2D)°¡ ÀÖÀ» ¶§¸¸ Å¬¸¯À» ¹Ş´Â´Ù
+        // ê·¸ ìœ„ì¹˜ì— ìºë¦­í„°(Collider2D)ê°€ ìˆì„ ë•Œë§Œ í´ë¦­ì„ ë°›ëŠ”ë‹¤
         bool overCharacter = Physics2D.OverlapPoint(worldPos) != null || CharacterDrag.IsAnyDragging;
         if (overCharacter == clickThrough) SetClickThrough(!overCharacter);
     }

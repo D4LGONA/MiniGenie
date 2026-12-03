@@ -12,4 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc8d5ffc5788a3f44bfe35883c0645a5, type: 3}
   m_Name: PartDatabase
   m_EditorClassIdentifier: Assembly-CSharp::PartDatabase
-  shapes: []
+  shapes:
+  - {fileID: 11400000, guid: b59a1ed237e874546bcece77b1b2fd3d, type: 2}
+  - {fileID: 11400000, guid: 43b1ac5303da62c4da38e1c2c88dab80, type: 2}
+  - {fileID: 11400000, guid: b263722c06615e845976ee58d007cd03, type: 2}
+  - {fileID: 11400000, guid: 999fc43653fa0af40b92ec0d7f77ffd1, type: 2}
+  - {fileID: 11400000, guid: 0a27fe6062b730c41836edde7e1a226f, type: 2}
+  - {fileID: 11400000, guid: 04887b5fcdc1da444a356ddff8083f31, type: 2}
+  - {fileID: 11400000, guid: 507668db3d3573e4682e3aa9f59abee3, type: 2}
+  - {fileID: 11400000, guid: 72dde3a45a2164f4db2e939ac2620309, type: 2}
+  - {fileID: 11400000, guid: 8930914368bfa564a92f318be3e9424a, type: 2}
+  - {fileID: 11400000, guid: fe9312a3e30a8b243b2a6b416f77be50, type: 2}
+  - {fileID: 11400000, guid: bfc84b927d72eea49993c0b4f9081897, type: 2}
+  - {fileID: 11400000, guid: 896cc826ba0fe584e93ffc01c395ebde, type: 2}
+  - {fileID: 11400000, guid: 6137e4b5530282f40a904d22acceecb9, type: 2}
+  - {fileID: 11400000, guid: 981ff49debd81914da023b6f3154dd8d, type: 2}
+  - {fileID: 11400000, guid: e6abb9a9cb723234c92de8da94defda7, type: 2}
